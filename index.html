@@ -49,18 +49,14 @@
       box-shadow: 0 15px 45px #0003;
     }
 
-    .brand-mark {
-      width: 58px;
-      height: 58px;
-      margin: 0 auto 16px;
-      border: 2px solid var(--gold);
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      color: var(--gold);
-      font-size: 26px;
-      font-weight: bold;
-    }
+   .login-logo {
+  display: block;
+  width: 118px;
+  height: 118px;
+  object-fit: contain;
+  margin: 0 auto 18px;
+  border-radius: 12px;
+}
 
     .login-card h1 {
       color: var(--navy);
@@ -123,10 +119,18 @@
       z-index: 5;
     }
 
-    .sidebar-brand {
-      padding: 5px 12px 28px;
-      border-bottom: 1px solid #ffffff20;
-    }
+   .sidebar-logo {
+  display: block;
+  width: 100%;
+  max-width: 150px;
+  max-height: 105px;
+  object-fit: contain;
+  object-position: left center;
+  margin: 0 0 16px;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 5px;
+}
 
     .sidebar-brand strong {
       display: block;
@@ -340,7 +344,7 @@
   <!-- LOGIN -->
   <section class="login-screen" id="loginScreen">
     <div class="login-card">
-      <div class="brand-mark">A</div>
+      <img class="login-logo" src="logo%20(1).jpg" alt="Logo Rumah Bejana Kemuliaan">
       <h1>ABSENSI</h1>
       <p>Rumah Bejana Kemuliaan<br>Serang Kota</p>
 
@@ -368,11 +372,11 @@
   <section class="app" id="appScreen">
 
     <aside class="sidebar">
-      <div class="sidebar-brand">
-        <strong>ABSENSI</strong>
-        <span>RUMAH BEJANA KEMULIAAN<br>SERANG KOTA</span>
-      </div>
-
+     <div class="sidebar-brand">
+  <img class="sidebar-logo" src="logo%20(1).jpg" alt="Logo Rumah Bejana Kemuliaan">
+  <strong>ABSENSI</strong>
+  <span>RUMAH BEJANA KEMULIAAN<br>SERANG KOTA</span>
+</div>
       <div class="nav-label">MENU UTAMA</div>
       <nav>
         <button class="nav-item active">▦ &nbsp; Dashboard</button>

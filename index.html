@@ -1,0 +1,475 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#14243a">
+  <title>ABSENSI | Rumah Bejana Kemuliaan</title>
+
+  <style>
+    :root {
+      --navy: #14243a;
+      --navy-light: #203752;
+      --gold: #d9ad58;
+      --bg: #f4f6f9;
+      --white: #ffffff;
+      --text: #263447;
+      --muted: #8490a0;
+      --border: #e8ebf0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    button, input { font: inherit; }
+
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: var(--navy);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 390px;
+      background: white;
+      border-radius: 16px;
+      padding: 36px;
+      text-align: center;
+      box-shadow: 0 15px 45px #0003;
+    }
+
+    .brand-mark {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 16px;
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    .login-card h1 {
+      color: var(--navy);
+      letter-spacing: 3px;
+      margin: 0 0 8px;
+    }
+
+    .login-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .field {
+      text-align: left;
+      margin-top: 20px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      outline-color: var(--gold);
+    }
+
+    .primary-btn {
+      width: 100%;
+      border: 0;
+      border-radius: 8px;
+      padding: 14px;
+      margin-top: 24px;
+      background: var(--navy);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .login-note {
+      font-size: 11px !important;
+      margin-top: 22px;
+    }
+
+    .app { display: none; min-height: 100vh; }
+
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: 245px;
+      background: var(--navy);
+      color: white;
+      padding: 25px 16px;
+      z-index: 5;
+    }
+
+    .sidebar-brand {
+      padding: 5px 12px 28px;
+      border-bottom: 1px solid #ffffff20;
+    }
+
+    .sidebar-brand strong {
+      display: block;
+      font-size: 20px;
+      letter-spacing: 3px;
+      color: var(--gold);
+    }
+
+    .sidebar-brand span {
+      display: block;
+      font-size: 10px;
+      line-height: 1.7;
+      color: #d7deea;
+      margin-top: 7px;
+    }
+
+    .nav-label {
+      color: #9eacbd;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      margin: 28px 12px 12px;
+    }
+
+    .nav-item {
+      display: block;
+      width: 100%;
+      border: 0;
+      color: #d7deea;
+      background: transparent;
+      text-align: left;
+      padding: 13px 14px;
+      margin: 4px 0;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .nav-item.active,
+    .nav-item:hover {
+      color: var(--gold);
+      background: #ffffff12;
+    }
+
+    .main {
+      margin-left: 245px;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      height: 72px;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+    }
+
+    .topbar small { color: var(--muted); }
+
+    .user-chip {
+      background: #f1f3f7;
+      padding: 9px 13px;
+      border-radius: 30px;
+      font-size: 12px;
+    }
+
+    .content { padding: 30px 32px; }
+
+    .page-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .page-heading h2 {
+      margin: 0 0 7px;
+      color: var(--navy);
+      font-size: 25px;
+    }
+
+    .page-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .period {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: white;
+      padding: 10px 14px;
+      color: var(--text);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .stat-card span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .stat-card h3 {
+      margin: 13px 0 5px;
+      color: var(--navy);
+      font-size: 29px;
+    }
+
+    .stat-card small { color: var(--muted); }
+
+    .panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 23px;
+      margin-top: 22px;
+    }
+
+    .panel h3 {
+      color: var(--navy);
+      font-size: 16px;
+      margin: 0 0 18px;
+    }
+
+    .session {
+      background: #f7f8fa;
+      border-left: 4px solid var(--gold);
+      border-radius: 7px;
+      padding: 17px;
+    }
+
+    .session strong { color: var(--navy); }
+
+    .session p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 0;
+    }
+
+    .placeholder {
+      color: var(--muted);
+      font-size: 13px;
+      padding: 25px 0;
+      text-align: center;
+    }
+
+    .logout {
+      margin-top: 35px;
+      border-top: 1px solid #ffffff20;
+      padding-top: 15px;
+    }
+
+    @media (max-width: 950px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 650px) {
+      .sidebar {
+        position: static;
+        width: 100%;
+        padding: 16px;
+      }
+
+      .sidebar-brand { padding-bottom: 15px; }
+
+      .sidebar nav {
+        display: flex;
+        overflow-x: auto;
+        gap: 5px;
+      }
+
+      .nav-label { display: none; }
+
+      .nav-item {
+        white-space: nowrap;
+        width: auto;
+      }
+
+      .main { margin-left: 0; }
+
+      .topbar { padding: 0 17px; }
+
+      .content { padding: 22px 16px; }
+
+      .stats { gap: 10px; }
+
+      .stat-card { padding: 15px; }
+
+      .stat-card h3 { font-size: 24px; }
+
+      .page-heading { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LOGIN -->
+  <section class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="brand-mark">A</div>
+      <h1>ABSENSI</h1>
+      <p>Rumah Bejana Kemuliaan<br>Serang Kota</p>
+
+      <div class="field">
+        <label>Username</label>
+        <input type="text" placeholder="Masukkan username">
+      </div>
+
+      <div class="field">
+        <label>Password</label>
+        <input type="password" placeholder="Masukkan password">
+      </div>
+
+      <button class="primary-btn" onclick="showDashboard()">
+        Masuk
+      </button>
+
+      <p class="login-note">
+        Sistem Administrasi dan Kehadiran Jemaat
+      </p>
+    </div>
+  </section>
+
+  <!-- DASHBOARD PREVIEW -->
+  <section class="app" id="appScreen">
+
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <strong>ABSENSI</strong>
+        <span>RUMAH BEJANA KEMULIAAN<br>SERANG KOTA</span>
+      </div>
+
+      <div class="nav-label">MENU UTAMA</div>
+      <nav>
+        <button class="nav-item active">▦ &nbsp; Dashboard</button>
+        <button class="nav-item">▣ &nbsp; Absensi</button>
+        <button class="nav-item">♙ &nbsp; Data Jemaat</button>
+        <button class="nav-item">▤ &nbsp; Jadwal & Sesi</button>
+        <button class="nav-item">◈ &nbsp; Keuangan</button>
+        <button class="nav-item">▥ &nbsp; Laporan</button>
+        <button class="nav-item">⚙ &nbsp; Pengaturan</button>
+      </nav>
+
+      <div class="logout">
+        <button class="nav-item" onclick="logout()">↪ &nbsp; Keluar</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <strong>Dashboard</strong><br>
+          <small>Ringkasan aktivitas gereja</small>
+        </div>
+        <div class="user-chip">ADMIN</div>
+      </header>
+
+      <div class="content">
+        <div class="page-heading">
+          <div>
+            <h2>Dashboard</h2>
+            <p>Selamat datang di sistem ABSENSI.</p>
+          </div>
+          <select class="period">
+            <option>Bulan ini</option>
+            <option>Minggu ini</option>
+            <option>Tahun ini</option>
+          </select>
+        </div>
+
+        <section class="stats">
+          <div class="stat-card">
+            <span>Total Jemaat</span>
+            <h3>76</h3>
+            <small>Data contoh</small>
+          </div>
+
+          <div class="stat-card">
+            <span>Hadir Minggu Ini</span>
+            <h3>125</h3>
+            <small>Data contoh</small>
+          </div>
+
+          <div class="stat-card">
+            <span>Sesi Ibadah</span>
+            <h3>4</h3>
+            <small>Data contoh</small>
+          </div>
+
+          <div class="stat-card">
+            <span>Persentase Kehadiran</span>
+            <h3>82%</h3>
+            <small>Data contoh</small>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h3>Sesi Ibadah Terdekat</h3>
+          <div class="session">
+            <strong>Ibadah Umum Mingguan</strong>
+            <p>Jadwal sesi akan ditampilkan setelah terhubung ke database.</p>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h3>Aktivitas Kehadiran Terbaru</h3>
+          <div class="placeholder">
+            Belum ada data kehadiran yang terhubung.
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </section>
+
+  <script>
+    // DEMO TAMPILAN SAJA.
+    // Belum merupakan sistem autentikasi yang sebenarnya.
+
+    function showDashboard() {
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("appScreen").style.display = "block";
+    }
+
+    function logout() {
+      document.getElementById("appScreen").style.display = "none";
+      document.getElementById("loginScreen").style.display = "flex";
+    }
+  </script>
+
+</body>
+</html>

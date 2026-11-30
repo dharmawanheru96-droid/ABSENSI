@@ -349,15 +349,15 @@ margin: 0 auto 16px;
 
       <div class="field">
         <label>Username</label>
-        <input type="text" placeholder="Masukkan username">
+     <input type="text" id="username" placeholder="Masukkan username">
       </div>
 
       <div class="field">
         <label>Password</label>
-        <input type="password" placeholder="Masukkan password">
+        <input type="password" id="password" placeholder="Masukkan password">
       </div>
 
-      <button class="primary-btn" onclick="showDashboard()">
+     <button class="primary-btn" onclick="loginUser()">
         Masuk
       </button>
 
@@ -460,19 +460,56 @@ margin: 0 auto 16px;
   </section>
 
   <script>
-    // DEMO TAMPILAN SAJA.
-    // Belum merupakan sistem autentikasi yang sebenarnya.
+  
+const API_URL = "https://script.google.com/macros/s/AKfycbwN9vDT_fg6rsFru3s8sACBTqknEPM5roRzHLWew48LdYTpL9oWYTQnUc3gF6FnkxOC/exec";
 
-    function showDashboard() {
-      document.getElementById("loginScreen").style.display = "none";
-      document.getElementById("appScreen").style.display = "block";
+let currentUser = null;
+
+async function loginUser() {
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!username || !password) {
+    alert("Masukkan username dan password.");
+    return;
+  }
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify({
+        action: "login",
+        username: username,
+        password: password
+      })
+    });
+
+    const result = await response.json();
+
+    if (!result.success) {
+      alert(result.message || "Login gagal.");
+      return;
     }
 
-    function logout() {
-      document.getElementById("appScreen").style.display = "none";
-      document.getElementById("loginScreen").style.display = "flex";
-    }
-  </script>
+    currentUser = result.user;
 
-</body>
-</html>
+    document.getElementById("loginScreen").style.display = "none";
+    document.getElementById("appScreen").style.display = "block";
+
+    alert("Selamat datang, " + currentUser.name);
+
+  } catch (error) {
+    alert("Tidak dapat terhubung ke server. Periksa koneksi internet.");
+    console.error(error);
+  }
+}
+
+function logout() {
+  currentUser = null;
+  document.getElementById("appScreen").style.display = "none";
+  document.getElementById("loginScreen").style.display = "flex";
+  document.getElementById("password").value = "";
+}

@@ -464,7 +464,7 @@ margin: 0 auto 16px;
 const API_URL = "https://script.google.com/macros/s/AKfycbwN9vDT_fg6rsFru3s8sACBTqknEPM5roRzHLWew48LdYTpL9oWYTQnUc3gF6FnkxOC/exec";
 
 let currentUser = null;
-
+let currentSessionToken = null;
 window.loginUser = async function() {
   const username = document.getElementById("username").value.trim();
   const password = document.getElementById("password").value;
@@ -495,7 +495,7 @@ window.loginUser = async function() {
     }
 
     currentUser = result.user;
-
+currentSessionToken = result.sessionToken;
     document.getElementById("loginScreen").style.display = "none";
     document.getElementById("appScreen").style.display = "block";
 
@@ -509,6 +509,7 @@ window.loginUser = async function() {
 
 function logout() {
   currentUser = null;
+  currentSessionToken = null;
   document.getElementById("appScreen").style.display = "none";
   document.getElementById("loginScreen").style.display = "flex";
   document.getElementById("password").value = "";

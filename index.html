@@ -465,7 +465,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwN9vDT_fg6rsFru3s8sACB
 
 let currentUser = null;
 
-async function loginUser() {
+window.loginUser = async function() {
   const username = document.getElementById("username").value.trim();
   const password = document.getElementById("password").value;
 

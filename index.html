@@ -440,6 +440,16 @@ margin: 0 auto 16px;
           </div>
         </section>
 
+<section class="panel">
+  <h3>Pengujian QR Code</h3>
+  <p>Uji pembuatan token QR untuk seluruh jemaat aktif.</p>
+  <button class="primary-btn"
+          style="max-width:300px"
+          onclick="ujiQrMassal()">
+    UJI PEMBUATAN QR MASSAL
+  </button>
+</section>
+
         <section class="panel">
           <h3>Sesi Ibadah Terdekat</h3>
           <div class="session">
@@ -503,6 +513,48 @@ currentSessionToken = result.sessionToken;
 
   } catch (error) {
     alert("Tidak dapat terhubung ke server. Periksa koneksi internet.");
+    console.error(error);
+  }
+}
+
+async function ujiQrMassal() {
+  if (!currentSessionToken) {
+    alert("Sesi Admin tidak ditemukan. Silakan login ulang.");
+    return;
+  }
+
+  if (!confirm("Buat token QR untuk seluruh jemaat aktif yang belum memilikinya?")) {
+    return;
+  }
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify({
+        action: "buatQrMassal",
+        sessionToken: currentSessionToken
+      })
+    });
+
+    const result = await response.json();
+
+    if (!result.success) {
+      alert("Gagal: " + result.message);
+      return;
+    }
+
+    alert(
+      "PEMBUATAN TOKEN BERHASIL\n\n" +
+      "Total jemaat aktif: " + result.jumlahAktif + "\n" +
+      "Token baru: " + result.jumlahBaru + "\n" +
+      "Token sudah ada: " + result.jumlahSudahAda
+    );
+
+  } catch (error) {
+    alert("Gagal menghubungi server. Periksa koneksi internet.");
     console.error(error);
   }
 }

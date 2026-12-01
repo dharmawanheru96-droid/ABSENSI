@@ -595,7 +595,7 @@ margin: 0 auto 16px;
       <input type="text" id="sesiCatatan">
     </div>
 
-    <button class="primary-btn" onclick="simpanSesiIbadah()">
+  <button id="btnSimpanSesi" class="primary-btn" onclick="simpanSesiIbadah()">
       SIMPAN SESI IBADAH
     </button>
   </section>
@@ -845,6 +845,13 @@ async function simpanSesiIbadah() {
     return;
   }
 
+  const tombol = document.getElementById("btnSimpanSesi");
+
+  if (tombol.disabled) return;
+
+  tombol.disabled = true;
+  tombol.textContent = "MENYIMPAN...";
+
   const data = {
     action: "buatSesiIbadah",
     sessionToken: currentSessionToken,
@@ -902,9 +909,12 @@ async function simpanSesiIbadah() {
 
    
 
-  } catch (error) {
+   } catch (error) {
     console.error(error);
     alert("Gagal menghubungi server.");
+  } finally {
+    tombol.disabled = false;
+    tombol.textContent = "SIMPAN SESI IBADAH";
   }
 }
     function logout() {

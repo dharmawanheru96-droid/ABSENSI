@@ -839,7 +839,75 @@ tautan.onclick = async function(e) {
   }
 }
   
-function logout() {
+async function simpanSesiIbadah() {
+  if (!currentSessionToken) {
+    alert("Sesi Admin tidak ditemukan. Silakan login ulang.");
+    return;
+  }
+
+  const data = {
+    action: "buatSesiIbadah",
+    sessionToken: currentSessionToken,
+
+    Tanggal: document.getElementById("sesiTanggal").value,
+    Nama_Sesi: document.getElementById("sesiNama").value,
+    Jam_Mulai: document.getElementById("sesiMulai").value,
+    Jam_Selesai: document.getElementById("sesiSelesai").value,
+    Absensi_Buka_Pada: document.getElementById("absensiBuka").value,
+    Absensi_Tutup_Pada: document.getElementById("absensiTutup").value,
+    Pembicara: document.getElementById("sesiPembicara").value,
+
+    Pemain_Musik_1: document.getElementById("musik1").value,
+    Pemain_Musik_2: document.getElementById("musik2").value,
+    Pemain_Musik_3: document.getElementById("musik3").value,
+    Pemain_Musik_4: document.getElementById("musik4").value,
+   OHP: document.getElementById("petugasOHP").value,
+    Worship_Leader: document.getElementById("petugasWL").value,
+    Singer_1: document.getElementById("singer1").value,
+    Singer_2: document.getElementById("singer2").value,
+
+    Status: document.getElementById("sesiStatus").value,
+    Catatan: document.getElementById("sesiCatatan").value
+  };
+
+  if (
+    !data.Tanggal ||
+    !data.Nama_Sesi ||
+    !data.Jam_Mulai ||
+    !data.Jam_Selesai ||
+    !data.Absensi_Buka_Pada ||
+    !data.Absensi_Tutup_Pada
+  ) {
+    alert("Lengkapi tanggal, nama sesi, dan seluruh pengaturan waktu.");
+    return;
+  }
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+
+    if (!result.success) {
+      alert(result.message || "Gagal menyimpan sesi ibadah.");
+      return;
+    }
+
+    alert("Sesi ibadah berhasil disimpan.");
+
+   
+
+  } catch (error) {
+    console.error(error);
+    alert("Gagal menghubungi server.");
+  }
+}
+    function logout() {
   currentUser = null;
   currentSessionToken = null;
   document.getElementById("appScreen").style.display = "none";

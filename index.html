@@ -378,7 +378,9 @@ margin: 0 auto 16px;
 </div>
       <div class="nav-label">MENU UTAMA</div>
       <nav>
-        <button class="nav-item active">▦ &nbsp; Dashboard</button>
+       <button class="nav-item active" onclick="bukaDashboard()">
+  ▦ &nbsp; Dashboard
+</button>
         <button class="nav-item">▣ &nbsp; Absensi</button>
        <button class="nav-item" onclick="bukaDataJemaat()">
   ♙ &nbsp; Data Jemaat
@@ -599,7 +601,17 @@ function bukaDataJemaat() {
   document.querySelector('button[onclick="bukaDataJemaat()"]')
     .classList.add("active");
 }
-  
+  function bukaDashboard() {
+  document.getElementById("jemaatPage").style.display = "none";
+  document.getElementById("dashboardPage").style.display = "block";
+
+  document.querySelectorAll(".nav-item").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  document.querySelector('button[onclick="bukaDashboard()"]')
+    .classList.add("active");
+}
 async function muatDaftarQr() {
   if (!currentSessionToken) {
     alert("Sesi Admin tidak ditemukan. Silakan login ulang.");

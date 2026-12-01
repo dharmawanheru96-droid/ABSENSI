@@ -546,12 +546,19 @@ async function ujiQrMassal() {
       return;
     }
 
-    alert(
-      "PEMBUATAN TOKEN BERHASIL\n\n" +
-      "Total jemaat aktif: " + result.jumlahAktif + "\n" +
-      "Token baru: " + result.jumlahBaru + "\n" +
-      "Token sudah ada: " + result.jumlahSudahAda
-    );
+   
+alert(
+  "HASIL DIAGNOSTIK\n\n" +
+  "Jumlah baris JEMAAT: " + result.diagnostik.jumlahBarisJemaat + "\n" +
+  "Posisi kolom NIJ: " + result.diagnostik.posisiKolomNIJ + "\n" +
+  "Posisi kolom Nama: " + result.diagnostik.posisiKolomNama + "\n" +
+  "Posisi kolom Status: " + result.diagnostik.posisiKolomStatus + "\n" +
+  "Contoh NIJ: " + result.diagnostik.contohNIJ + "\n" +
+  "Contoh Status: " + result.diagnostik.contohStatus + "\n\n" +
+  "Jemaat aktif: " + result.jumlahAktif + "\n" +
+  "Token baru: " + result.jumlahBaru
+);
+
 
   } catch (error) {
     alert("Gagal menghubungi server. Periksa koneksi internet.");

@@ -656,11 +656,10 @@ async function muatDaftarQr() {
       gambar.style.cssText = "display:block;width:180px;margin:12px auto;";
 
       const tautan = document.createElement("a");
-      tautan.href = gambar.src;
-      tautan.target = "_blank";
-      tautan.textContent = "Buka / Simpan QR";
-      tautan.style.color = "#14243a";
-
+tautan.href = gambar.src;
+tautan.target = "_blank";
+tautan.textContent = "Buka / Simpan QR";
+tautan.style.color = "#14243a";
       kartu.appendChild(judul);
       kartu.appendChild(gambar);
       kartu.appendChild(tautan);

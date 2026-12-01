@@ -906,7 +906,25 @@ async function simpanSesiIbadah() {
     }
 
     alert("Sesi ibadah berhasil disimpan.");
+document.getElementById("sesiTanggal").value = "";
+document.getElementById("sesiNama").value = "";
+document.getElementById("sesiMulai").value = "";
+document.getElementById("sesiSelesai").value = "";
+document.getElementById("absensiBuka").value = "";
+document.getElementById("absensiTutup").value = "";
+document.getElementById("sesiPembicara").value = "";
 
+document.getElementById("musik1").value = "";
+document.getElementById("musik2").value = "";
+document.getElementById("musik3").value = "";
+document.getElementById("musik4").value = "";
+document.getElementById("petugasOHP").value = "";
+document.getElementById("petugasWL").value = "";
+document.getElementById("singer1").value = "";
+document.getElementById("singer2").value = "";
+
+document.getElementById("sesiStatus").value = "DRAFT";
+document.getElementById("sesiCatatan").value = "";
    
 
    } catch (error) {

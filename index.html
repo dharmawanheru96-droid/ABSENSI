@@ -492,6 +492,123 @@ margin: 0 auto 16px;
   </section>
 </section>
    
+
+<section id="jadwalSesiPage" style="display:none;">
+  <div class="page-heading">
+    <div>
+      <h2>Jadwal & Sesi</h2>
+      <p>Pengelolaan jadwal dan sesi ibadah RBK</p>
+    </div>
+  </div>
+
+  <section class="panel">
+    <h3>Buat Sesi Ibadah</h3>
+
+    <div class="field">
+      <label>Tanggal Ibadah</label>
+      <input type="date" id="sesiTanggal">
+    </div>
+
+    <div class="field">
+      <label>Nama Sesi</label>
+      <input type="text" id="sesiNama" placeholder="Contoh: Ibadah Raya Minggu">
+    </div>
+
+    <div class="field">
+      <label>Jam Mulai Ibadah</label>
+      <input type="time" id="sesiMulai">
+    </div>
+
+    <div class="field">
+      <label>Jam Selesai Ibadah</label>
+      <input type="time" id="sesiSelesai">
+    </div>
+
+    <div class="field">
+      <label>Absensi Dibuka</label>
+      <input type="time" id="absensiBuka">
+    </div>
+
+    <div class="field">
+      <label>Absensi Ditutup</label>
+      <input type="time" id="absensiTutup">
+    </div>
+
+    <div class="field">
+      <label>Pembicara</label>
+      <input type="text" id="sesiPembicara">
+    </div>
+  </section>
+
+  <section class="panel">
+    <h3>Petugas Pelayanan</h3>
+
+    <div class="field">
+      <label>Pemain Musik 1</label>
+      <input type="text" id="musik1">
+    </div>
+    <div class="field">
+      <label>Pemain Musik 2</label>
+      <input type="text" id="musik2">
+    </div>
+    <div class="field">
+      <label>Pemain Musik 3</label>
+      <input type="text" id="musik3">
+    </div>
+    <div class="field">
+      <label>Pemain Musik 4</label>
+      <input type="text" id="musik4">
+    </div>
+    <div class="field">
+      <label>Operator OHP</label>
+      <input type="text" id="petugasOHP">
+    </div>
+    <div class="field">
+      <label>Worship Leader (WL)</label>
+      <input type="text" id="petugasWL">
+    </div>
+    <div class="field">
+      <label>Singer 1</label>
+      <input type="text" id="singer1">
+    </div>
+    <div class="field">
+      <label>Singer 2</label>
+      <input type="text" id="singer2">
+    </div>
+  </section>
+
+  <section class="panel">
+    <h3>Status dan Catatan</h3>
+
+    <div class="field">
+      <label>Status Sesi</label>
+      <select id="sesiStatus">
+        <option value="DRAFT">DRAFT</option>
+        <option value="AKTIF">AKTIF</option>
+        <option value="SELESAI">SELESAI</option>
+        <option value="DIBATALKAN">DIBATALKAN</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Catatan</label>
+      <input type="text" id="sesiCatatan">
+    </div>
+
+    <button class="primary-btn" onclick="simpanSesiIbadah()">
+      SIMPAN SESI IBADAH
+    </button>
+  </section>
+
+  <section class="panel">
+    <h3>Daftar Sesi Ibadah</h3>
+    <button class="primary-btn" onclick="muatDaftarSesi()">
+      MUAT DAFTAR SESI
+    </button>
+    <div id="daftarSesi" style="margin-top:20px;"></div>
+  </section>
+</section>
+ 
     </main>
   </section>
 
@@ -593,6 +710,7 @@ alert(
 }
 function bukaDataJemaat() {
   document.getElementById("dashboardPage").style.display = "none";
+  document.getElementById("jadwalSesiPage").style.display = "none";
   document.getElementById("jemaatPage").style.display = "block";
 
   document.querySelectorAll(".nav-item").forEach(btn => {
@@ -604,14 +722,26 @@ function bukaDataJemaat() {
 }
   function bukaDashboard() {
    
-  document.getElementById("jemaatPage").style.display = "none";
-  document.getElementById("dashboardPage").style.display = "block";
-
+ document.getElementById("jemaatPage").style.display = "none";
+document.getElementById("jadwalSesiPage").style.display = "none";
+document.getElementById("dashboardPage").style.display = "block";
   document.querySelectorAll(".nav-item").forEach(btn => {
     btn.classList.remove("active");
   });
 
   document.querySelector('button[onclick="bukaDashboard()"]')
+    .classList.add("active");
+}
+    function bukaJadwalSesi() {
+  document.getElementById("dashboardPage").style.display = "none";
+  document.getElementById("jemaatPage").style.display = "none";
+  document.getElementById("jadwalSesiPage").style.display = "block";
+
+  document.querySelectorAll(".nav-item").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  document.querySelector('button[onclick="bukaJadwalSesi()"]')
     .classList.add("active");
 }
 async function muatDaftarQr() {

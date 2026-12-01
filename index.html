@@ -655,11 +655,34 @@ async function muatDaftarQr() {
       gambar.alt = "QR " + nama;
       gambar.style.cssText = "display:block;width:180px;margin:12px auto;";
 
-      const tautan = document.createElement("a");
-tautan.href = gambar.src;
-tautan.target = "_blank";
-tautan.textContent = "Buka / Simpan QR";
+    const tautan = document.createElement("a");
+tautan.href = "#";
+tautan.textContent = "Unduh QR";
 tautan.style.color = "#14243a";
+
+tautan.onclick = async function(e) {
+    e.preventDefault();
+
+    try {
+        const response = await fetch(gambar.src);
+        if (!response.ok) throw new Error("Gambar QR gagal diambil");
+
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = nama + ".png";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        URL.revokeObjectURL(url);
+    } catch (error) {
+        alert("Unduhan gagal. Silakan kirim screenshot Console.");
+        console.error(error);
+    }
+};
       kartu.appendChild(judul);
       kartu.appendChild(gambar);
       kartu.appendChild(tautan);

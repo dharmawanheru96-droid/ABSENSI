@@ -599,6 +599,80 @@ function bukaDataJemaat() {
   document.querySelector('button[onclick="bukaDataJemaat()"]')
     .classList.add("active");
 }
+  
+async function muatDaftarQr() {
+  if (!currentSessionToken) {
+    alert("Sesi Admin tidak ditemukan. Silakan login ulang.");
+    return;
+  }
+
+  const area = document.getElementById("daftarQr");
+  area.textContent = "Sedang memuat daftar QR...";
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify({
+        action: "ambilDaftarQr",
+        sessionToken: currentSessionToken
+      })
+    });
+
+    const result = await response.json();
+
+    if (!result.success) {
+      area.textContent = result.message || "Gagal memuat daftar QR.";
+      return;
+    }
+
+    area.innerHTML = "";
+
+    if (!result.items || result.items.length === 0) {
+      area.textContent = "Belum ada QR jemaat.";
+      return;
+    }
+
+    result.items.forEach(item => {
+      const nama = item.Nama_Lengkap || "Nama tidak ditemukan";
+      const token = item.Token_Value;
+
+      const kartu = document.createElement("div");
+      kartu.style.cssText =
+        "display:inline-block;vertical-align:top;text-align:center;" +
+        "padding:15px;margin:10px;border:1px solid #e8ebf0;" +
+        "border-radius:10px;background:white;width:220px;";
+
+      const judul = document.createElement("strong");
+      judul.textContent = nama;
+
+      const gambar = document.createElement("img");
+      gambar.src =
+        "https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=" +
+        encodeURIComponent(token);
+      gambar.alt = "QR " + nama;
+      gambar.style.cssText = "display:block;width:180px;margin:12px auto;";
+
+      const tautan = document.createElement("a");
+      tautan.href = gambar.src;
+      tautan.target = "_blank";
+      tautan.textContent = "Buka / Simpan QR";
+      tautan.style.color = "#14243a";
+
+      kartu.appendChild(judul);
+      kartu.appendChild(gambar);
+      kartu.appendChild(tautan);
+      area.appendChild(kartu);
+    });
+
+  } catch (error) {
+    console.error(error);
+    area.textContent = "Gagal menghubungi server. Periksa koneksi internet.";
+  }
+}
+  
 function logout() {
   currentUser = null;
   currentSessionToken = null;

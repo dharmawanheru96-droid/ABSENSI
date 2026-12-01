@@ -380,7 +380,9 @@ margin: 0 auto 16px;
       <nav>
         <button class="nav-item active">▦ &nbsp; Dashboard</button>
         <button class="nav-item">▣ &nbsp; Absensi</button>
-        <button class="nav-item">♙ &nbsp; Data Jemaat</button>
+       <button class="nav-item" onclick="bukaDataJemaat()">
+  ♙ &nbsp; Data Jemaat
+</button>
         <button class="nav-item">▤ &nbsp; Jadwal & Sesi</button>
         <button class="nav-item">◈ &nbsp; Keuangan</button>
         <button class="nav-item">▥ &nbsp; Laporan</button>
@@ -401,7 +403,7 @@ margin: 0 auto 16px;
         <div class="user-chip">ADMIN</div>
       </header>
 
-      <div class="content">
+     <div class="content" id="dashboardPage">
         <div class="page-heading">
           <div>
             <h2>Dashboard</h2>
@@ -466,6 +468,27 @@ margin: 0 auto 16px;
         </section>
 
       </div>
+   
+<section id="jemaatPage" style="display:none;">
+  <div class="page-heading">
+    <div>
+      <h2>Data Jemaat</h2>
+      <p>Daftar jemaat dan QR Code aktif</p>
+    </div>
+  </div>
+
+  <section class="panel">
+    <h3>Daftar QR Jemaat</h3>
+    <p>QR Code akan ditampilkan setelah data berhasil dimuat.</p>
+    <button class="primary-btn"
+            style="max-width:250px"
+            onclick="muatDaftarQr()">
+      TAMPILKAN DAFTAR QR
+    </button>
+    <div id="daftarQr" style="margin-top:20px;"></div>
+  </section>
+</section>
+   
     </main>
   </section>
 
@@ -565,7 +588,17 @@ alert(
     console.error(error);
   }
 }
+function bukaDataJemaat() {
+  document.getElementById("dashboardPage").style.display = "none";
+  document.getElementById("jemaatPage").style.display = "block";
 
+  document.querySelectorAll(".nav-item").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  document.querySelector('button[onclick="bukaDataJemaat()"]')
+    .classList.add("active");
+}
 function logout() {
   currentUser = null;
   currentSessionToken = null;

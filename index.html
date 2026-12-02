@@ -852,10 +852,10 @@ async function simpanSesiIbadah() {
   tombol.disabled = true;
   tombol.textContent = "MENYIMPAN...";
 
-  const data = {
-    action: "buatSesiIbadah",
-    sessionToken: currentSessionToken,
-
+ const data = {
+  action: window.sesiSedangDiedit ? "editSesiIbadah" : "buatSesiIbadah",
+  sessionToken: currentSessionToken,
+  Sesi_ID: window.sesiSedangDiedit || "",
     Tanggal: document.getElementById("sesiTanggal").value,
     Nama_Sesi: document.getElementById("sesiNama").value,
     Jam_Mulai: document.getElementById("sesiMulai").value,
@@ -906,6 +906,8 @@ async function simpanSesiIbadah() {
     }
 
     alert("Sesi ibadah berhasil disimpan.");
+    window.sesiSedangDiedit = null;
+document.getElementById("btnSimpanSesi").textContent = "SIMPAN SESI IBADAH";
 document.getElementById("sesiTanggal").value = "";
 document.getElementById("sesiNama").value = "";
 document.getElementById("sesiMulai").value = "";
@@ -925,7 +927,7 @@ document.getElementById("singer2").value = "";
 
 document.getElementById("sesiStatus").value = "DRAFT";
 document.getElementById("sesiCatatan").value = "";
-   
+  await muatDaftarSesi(); 
 
    } catch (error) {
     console.error(error);
@@ -934,6 +936,35 @@ document.getElementById("sesiCatatan").value = "";
     tombol.disabled = false;
     tombol.textContent = "SIMPAN SESI IBADAH";
   }
+}
+    function isiFormEditSesi(item) {
+  window.sesiSedangDiedit = item.Sesi_ID;
+
+  document.getElementById("sesiTanggal").value = item.Tanggal || "";
+  document.getElementById("sesiNama").value = item.Nama_Sesi || "";
+  document.getElementById("sesiMulai").value = item.Jam_Mulai || "";
+  document.getElementById("sesiSelesai").value = item.Jam_Selesai || "";
+  document.getElementById("absensiBuka").value = item.Absensi_Buka_Pada || "";
+  document.getElementById("absensiTutup").value = item.Absensi_Tutup_Pada || "";
+  document.getElementById("sesiPembicara").value = item.Pembicara || "";
+
+  document.getElementById("musik1").value = item.Pemain_Musik_1 || "";
+  document.getElementById("musik2").value = item.Pemain_Musik_2 || "";
+  document.getElementById("musik3").value = item.Pemain_Musik_3 || "";
+  document.getElementById("musik4").value = item.Pemain_Musik_4 || "";
+  document.getElementById("petugasOHP").value = item.OHP || "";
+  document.getElementById("petugasWL").value = item.Worship_Leader || "";
+  document.getElementById("singer1").value = item.Singer_1 || "";
+  document.getElementById("singer2").value = item.Singer_2 || "";
+
+  document.getElementById("sesiStatus").value = item.Status || "DRAFT";
+  document.getElementById("sesiCatatan").value = item.Catatan || "";
+
+  document.getElementById("btnSimpanSesi").textContent = "PERBARUI SESI";
+  document.getElementById("btnSimpanSesi").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
 }
    async function muatDaftarSesi() {
   if (!currentSessionToken) {
@@ -995,7 +1026,15 @@ document.getElementById("sesiCatatan").value = "";
       kartu.appendChild(detail);
       kartu.appendChild(pembicara);
       kartu.appendChild(status);
+const tombolEdit = document.createElement("button");
+tombolEdit.textContent = "EDIT SESI";
+tombolEdit.className = "primary-btn";
+tombolEdit.style.marginTop = "10px";
+tombolEdit.onclick = function() {
+  isiFormEditSesi(item);
+};
 
+kartu.appendChild(tombolEdit);
       area.appendChild(kartu);
     });
 

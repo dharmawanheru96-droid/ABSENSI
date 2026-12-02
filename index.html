@@ -1048,7 +1048,19 @@ if (String(item.Status).toUpperCase() === "DRAFT") {
 
   kartu.appendChild(tombolEdit);
 }
+if (["DRAFT", "AKTIF"].includes(String(item.Status).toUpperCase())) {
+  const tombolBatal = document.createElement("button");
+  tombolBatal.textContent = "BATALKAN SESI";
+  tombolBatal.className = "primary-btn";
+  tombolBatal.style.marginTop = "10px";
+  tombolBatal.style.marginLeft = "8px";
 
+  tombolBatal.onclick = function() {
+    batalkanSesiDariDaftar(item.Sesi_ID);
+  };
+
+  kartu.appendChild(tombolBatal);
+}
 area.appendChild(kartu);
 
     });
@@ -1090,6 +1102,45 @@ async function aktifkanSesiDariDaftar(sesiId) {
     }
 
     alert("Sesi ibadah berhasil diaktifkan.");
+    await muatDaftarSesi();
+
+  } catch (error) {
+    console.error(error);
+    alert("Gagal menghubungi server.");
+  }
+}
+
+async function batalkanSesiDariDaftar(sesiId) {
+  if (!currentSessionToken) {
+    alert("Sesi Admin tidak ditemukan. Silakan login ulang.");
+    return;
+  }
+
+  if (!confirm("Yakin ingin membatalkan sesi ibadah ini?")) {
+    return;
+  }
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify({
+        action: "batalkanSesiIbadah",
+        sesiId: sesiId,
+        sessionToken: currentSessionToken
+      })
+    });
+
+    const result = await response.json();
+
+    if (!result.success) {
+      alert(result.message || "Gagal membatalkan sesi.");
+      return;
+    }
+
+    alert("Sesi ibadah berhasil dibatalkan.");
     await muatDaftarSesi();
 
   } catch (error) {

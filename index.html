@@ -581,13 +581,7 @@ margin: 0 auto 16px;
     <h3>Status dan Catatan</h3>
 
     <div class="field">
-      <label>Status Sesi</label>
-      <select id="sesiStatus">
-        <option value="DRAFT">DRAFT</option>
-        <option value="AKTIF">AKTIF</option>
-        <option value="SELESAI">SELESAI</option>
-        <option value="DIBATALKAN">DIBATALKAN</option>
-      </select>
+     <input type="hidden" id="sesiStatus" value="DRAFT">
     </div>
 
     <div class="field">
@@ -962,7 +956,7 @@ async function simpanSesiIbadah() {
   document.getElementById("singer1").value = item.Singer_1 || "";
   document.getElementById("singer2").value = item.Singer_2 || "";
 
-  document.getElementById("sesiStatus").value = item.Status || "DRAFT";
+  document.getElementById("sesiStatus").value = "DRAFT";
   document.getElementById("sesiCatatan").value = item.Catatan || "";
 
   document.getElementById("btnSimpanSesi").textContent = "PERBARUI SESI";
@@ -1031,16 +1025,32 @@ async function simpanSesiIbadah() {
       kartu.appendChild(detail);
       kartu.appendChild(pembicara);
       kartu.appendChild(status);
-const tombolEdit = document.createElement("button");
-tombolEdit.textContent = "EDIT SESI";
-tombolEdit.className = "primary-btn";
-tombolEdit.style.marginTop = "10px";
-tombolEdit.onclick = function() {
-  isiFormEditSesi(item);
-};
 
-kartu.appendChild(tombolEdit);
-      area.appendChild(kartu);
+if (String(item.Status).toUpperCase() === "DRAFT") {
+  const tombolAktif = document.createElement("button");
+  tombolAktif.textContent = "AKTIFKAN SESI";
+  tombolAktif.className = "primary-btn";
+  tombolAktif.style.marginTop = "10px";
+  tombolAktif.onclick = function() {
+    aktifkanSesiDariDaftar(item.Sesi_ID);
+  };
+
+  kartu.appendChild(tombolAktif);
+
+  const tombolEdit = document.createElement("button");
+  tombolEdit.textContent = "EDIT SESI";
+  tombolEdit.className = "primary-btn";
+  tombolEdit.style.marginTop = "10px";
+  tombolEdit.style.marginLeft = "8px";
+  tombolEdit.onclick = function() {
+    isiFormEditSesi(item);
+  };
+
+  kartu.appendChild(tombolEdit);
+}
+
+area.appendChild(kartu);
+
     });
 
   } catch (error) {
@@ -1048,6 +1058,46 @@ kartu.appendChild(tombolEdit);
     area.textContent = "Gagal menghubungi server.";
   }
 }
+
+async function aktifkanSesiDariDaftar(sesiId) {
+  if (!currentSessionToken) {
+    alert("Sesi Admin tidak ditemukan. Silakan login ulang.");
+    return;
+  }
+
+  if (!confirm("Aktifkan sesi ibadah ini?")) {
+    return;
+  }
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify({
+        action: "aktifkanSesiIbadah",
+        sesiId: sesiId,
+        sessionToken: currentSessionToken
+      })
+    });
+
+    const result = await response.json();
+
+    if (!result.success) {
+      alert(result.message || "Gagal mengaktifkan sesi.");
+      return;
+    }
+
+    alert("Sesi ibadah berhasil diaktifkan.");
+    await muatDaftarSesi();
+
+  } catch (error) {
+    console.error(error);
+    alert("Gagal menghubungi server.");
+  }
+}
+
     function logout() {
   currentUser = null;
   currentSessionToken = null;

@@ -935,6 +935,75 @@ document.getElementById("sesiCatatan").value = "";
     tombol.textContent = "SIMPAN SESI IBADAH";
   }
 }
+   async function muatDaftarSesi() {
+  if (!currentSessionToken) {
+    alert("Sesi Admin tidak ditemukan. Silakan login ulang.");
+    return;
+  }
+
+  const area = document.getElementById("daftarSesi");
+  area.textContent = "Sedang memuat daftar sesi...";
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify({
+        action: "ambilDaftarSesi",
+        sessionToken: currentSessionToken
+      })
+    });
+
+    const result = await response.json();
+
+    if (!result.success) {
+      area.textContent = result.message || "Gagal memuat daftar sesi.";
+      return;
+    }
+
+    area.innerHTML = "";
+
+    if (!result.items || result.items.length === 0) {
+      area.textContent = "Belum ada sesi ibadah.";
+      return;
+    }
+
+    result.items.forEach(item => {
+      const kartu = document.createElement("div");
+      kartu.className = "panel";
+      kartu.style.marginBottom = "12px";
+
+      const judul = document.createElement("h3");
+      judul.textContent = item.Nama_Sesi || "Tanpa nama sesi";
+
+      const detail = document.createElement("p");
+      detail.textContent =
+        "Tanggal: " + item.Tanggal +
+        " | Jam: " + item.Jam_Mulai +
+        " - " + item.Jam_Selesai;
+
+      const pembicara = document.createElement("p");
+      pembicara.textContent =
+        "Pembicara: " + (item.Pembicara || "-");
+
+      const status = document.createElement("p");
+      status.textContent = "Status: " + (item.Status || "-");
+
+      kartu.appendChild(judul);
+      kartu.appendChild(detail);
+      kartu.appendChild(pembicara);
+      kartu.appendChild(status);
+
+      area.appendChild(kartu);
+    });
+
+  } catch (error) {
+    console.error(error);
+    area.textContent = "Gagal menghubungi server.";
+  }
+}
     function logout() {
   currentUser = null;
   currentSessionToken = null;

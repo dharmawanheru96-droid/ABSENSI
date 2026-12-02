@@ -839,6 +839,7 @@ tautan.onclick = async function(e) {
   }
 }
   
+
 async function simpanSesiIbadah() {
   if (!currentSessionToken) {
     alert("Sesi Admin tidak ditemukan. Silakan login ulang.");
@@ -846,16 +847,14 @@ async function simpanSesiIbadah() {
   }
 
   const tombol = document.getElementById("btnSimpanSesi");
-
   if (tombol.disabled) return;
 
-  tombol.disabled = true;
-  tombol.textContent = "MENYIMPAN...";
+  const sedangEdit = !!window.sesiSedangDiedit;
 
- const data = {
-  action: window.sesiSedangDiedit ? "editSesiIbadah" : "buatSesiIbadah",
-  sessionToken: currentSessionToken,
-  Sesi_ID: window.sesiSedangDiedit || "",
+  const data = {
+    action: sedangEdit ? "editSesiIbadah" : "buatSesiIbadah",
+    sessionToken: currentSessionToken,
+    Sesi_ID: window.sesiSedangDiedit || "",
     Tanggal: document.getElementById("sesiTanggal").value,
     Nama_Sesi: document.getElementById("sesiNama").value,
     Jam_Mulai: document.getElementById("sesiMulai").value,
@@ -863,16 +862,14 @@ async function simpanSesiIbadah() {
     Absensi_Buka_Pada: document.getElementById("absensiBuka").value,
     Absensi_Tutup_Pada: document.getElementById("absensiTutup").value,
     Pembicara: document.getElementById("sesiPembicara").value,
-
     Pemain_Musik_1: document.getElementById("musik1").value,
     Pemain_Musik_2: document.getElementById("musik2").value,
     Pemain_Musik_3: document.getElementById("musik3").value,
     Pemain_Musik_4: document.getElementById("musik4").value,
-   OHP: document.getElementById("petugasOHP").value,
+    OHP: document.getElementById("petugasOHP").value,
     Worship_Leader: document.getElementById("petugasWL").value,
     Singer_1: document.getElementById("singer1").value,
     Singer_2: document.getElementById("singer2").value,
-
     Status: document.getElementById("sesiStatus").value,
     Catatan: document.getElementById("sesiCatatan").value
   };
@@ -888,6 +885,9 @@ async function simpanSesiIbadah() {
     alert("Lengkapi tanggal, nama sesi, dan seluruh pengaturan waktu.");
     return;
   }
+
+  tombol.disabled = true;
+  tombol.textContent = "MENYIMPAN...";
 
   try {
     const response = await fetch(API_URL, {
@@ -905,38 +905,43 @@ async function simpanSesiIbadah() {
       return;
     }
 
-    alert("Sesi ibadah berhasil disimpan.");
+    alert(result.message || "Sesi ibadah berhasil disimpan.");
+
     window.sesiSedangDiedit = null;
-document.getElementById("btnSimpanSesi").textContent = "SIMPAN SESI IBADAH";
-document.getElementById("sesiTanggal").value = "";
-document.getElementById("sesiNama").value = "";
-document.getElementById("sesiMulai").value = "";
-document.getElementById("sesiSelesai").value = "";
-document.getElementById("absensiBuka").value = "";
-document.getElementById("absensiTutup").value = "";
-document.getElementById("sesiPembicara").value = "";
 
-document.getElementById("musik1").value = "";
-document.getElementById("musik2").value = "";
-document.getElementById("musik3").value = "";
-document.getElementById("musik4").value = "";
-document.getElementById("petugasOHP").value = "";
-document.getElementById("petugasWL").value = "";
-document.getElementById("singer1").value = "";
-document.getElementById("singer2").value = "";
+    document.getElementById("sesiTanggal").value = "";
+    document.getElementById("sesiNama").value = "";
+    document.getElementById("sesiMulai").value = "";
+    document.getElementById("sesiSelesai").value = "";
+    document.getElementById("absensiBuka").value = "";
+    document.getElementById("absensiTutup").value = "";
+    document.getElementById("sesiPembicara").value = "";
 
-document.getElementById("sesiStatus").value = "DRAFT";
-document.getElementById("sesiCatatan").value = "";
-  await muatDaftarSesi(); 
+    document.getElementById("musik1").value = "";
+    document.getElementById("musik2").value = "";
+    document.getElementById("musik3").value = "";
+    document.getElementById("musik4").value = "";
+    document.getElementById("petugasOHP").value = "";
+    document.getElementById("petugasWL").value = "";
+    document.getElementById("singer1").value = "";
+    document.getElementById("singer2").value = "";
 
-   } catch (error) {
+    document.getElementById("sesiStatus").value = "DRAFT";
+    document.getElementById("sesiCatatan").value = "";
+
+    await muatDaftarSesi();
+
+  } catch (error) {
     console.error(error);
-    alert("Gagal menghubungi server.");
+    alert("Gagal menghubungi server: " + error.message);
   } finally {
     tombol.disabled = false;
-    tombol.textContent = "SIMPAN SESI IBADAH";
+    tombol.textContent = window.sesiSedangDiedit
+      ? "PERBARUI SESI"
+      : "SIMPAN SESI IBADAH";
   }
 }
+
     function isiFormEditSesi(item) {
   window.sesiSedangDiedit = item.Sesi_ID;
 

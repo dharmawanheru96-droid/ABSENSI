@@ -1192,6 +1192,19 @@ async function batalkanSesiDariDaftar(sesiId) {
 }
     const modeScanner = new URLSearchParams(window.location.search)
   .get("mode") === "scanner";
+    if (modeScanner) {
+  document.getElementById("loginScreen").style.display = "none";
+  document.getElementById("appScreen").style.display = "block";
+
+  document.querySelector(".sidebar").style.display = "none";
+  document.querySelector(".topbar").style.display = "none";
+  document.querySelector(".main").style.marginLeft = "0";
+
+  document.getElementById("dashboardPage").style.display = "none";
+  document.getElementById("jemaatPage").style.display = "none";
+  document.getElementById("jadwalSesiPage").style.display = "none";
+  document.getElementById("absensiPage").style.display = "block";
+}
 </script>
 <script src="https://unpkg.com/html5-qrcode"></script>
 </body>

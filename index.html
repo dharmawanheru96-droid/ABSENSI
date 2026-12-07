@@ -381,7 +381,9 @@ margin: 0 auto 16px;
        <button class="nav-item active" onclick="bukaDashboard()">
   ▦ &nbsp; Dashboard
 </button>
-        <button class="nav-item">▣ &nbsp; Absensi</button>
+       <button class="nav-item" onclick="bukaAbsensi()">
+  ▣ &nbsp; Absensi
+</button>
        <button class="nav-item" onclick="bukaDataJemaat()">
   ♙ &nbsp; Data Jemaat
 </button><button class="nav-item" onclick="bukaJadwalSesi()">
@@ -492,7 +494,38 @@ margin: 0 auto 16px;
   </section>
 </section>
    
+<section id="absensiPage" style="display:none;">
+  <div class="page-heading">
+    <div>
+      <h2>Absensi Mandiri</h2>
+      <p>Silakan arahkan QR Code jemaat ke kamera.</p>
+    </div>
+  </div>
 
+  <section class="panel">
+    <h3>Scanner QR Jemaat</h3>
+
+    <div id="statusScanner">
+      Menunggu scanner diaktifkan
+    </div>
+
+    <div id="areaKamera"
+         style="width:100%;max-width:600px;margin:20px auto;">
+    </div>
+
+    <div class="field">
+      <label>Pilih Kamera</label>
+      <select id="pilihKamera">
+        <option value="">Memuat kamera...</option>
+      </select>
+    </div>
+
+    <div id="hasilScan"
+         style="text-align:center;padding:20px;font-size:22px;font-weight:bold;">
+      SIAP SCAN
+    </div>
+  </section>
+</section>
 <section id="jadwalSesiPage" style="display:none;">
   <div class="page-heading">
     <div>
@@ -607,7 +640,8 @@ margin: 0 auto 16px;
   </section>
 
   <script>
-  
+
+    
 const API_URL = "https://script.google.com/macros/s/AKfycbz8b-NeELjYWH6idcKYwsfCD7Kdr-feu294Fr3mQgLVsIaad1C2Wc0IZl1vxTTYHCdJDw/exec";
 
 let currentUser = null;
@@ -1157,5 +1191,6 @@ async function batalkanSesiDariDaftar(sesiId) {
   document.getElementById("password").value = "";
 }
 </script>
+<script src="https://unpkg.com/html5-qrcode"></script>
 </body>
 </html>

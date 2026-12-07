@@ -1190,6 +1190,34 @@ async function batalkanSesiDariDaftar(sesiId) {
   document.getElementById("loginScreen").style.display = "flex";
   document.getElementById("password").value = "";
 }
+ async function cekStatusScanner() {
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify({
+        action: "statusScanner"
+      })
+    });
+
+    const hasil = await response.json();
+
+    document.getElementById("statusScanner").textContent =
+      hasil.message || "Status scanner tidak diketahui.";
+
+    return hasil;
+
+  } catch (error) {
+    console.error(error);
+
+    document.getElementById("statusScanner").textContent =
+      "GAGAL MENGHUBUNGI SERVER.";
+
+    return null;
+  }
+}  
     const modeScanner = new URLSearchParams(window.location.search)
   .get("mode") === "scanner";
     if (modeScanner) {
@@ -1204,6 +1232,7 @@ async function batalkanSesiDariDaftar(sesiId) {
   document.getElementById("jemaatPage").style.display = "none";
   document.getElementById("jadwalSesiPage").style.display = "none";
   document.getElementById("absensiPage").style.display = "block";
+      cekStatusScanner();
 }
 </script>
 <script src="https://unpkg.com/html5-qrcode"></script>

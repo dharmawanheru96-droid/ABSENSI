@@ -1190,6 +1190,8 @@ async function batalkanSesiDariDaftar(sesiId) {
   document.getElementById("loginScreen").style.display = "flex";
   document.getElementById("password").value = "";
 }
+    const modeScanner = new URLSearchParams(window.location.search)
+  .get("mode") === "scanner";
 </script>
 <script src="https://unpkg.com/html5-qrcode"></script>
 </body>

@@ -375,7 +375,18 @@ body.mode-scanner #hasilScan {
   min-height: 55px;
   font-size: 22px;
 }
+/* Kamera full width */
+body.mode-scanner #areaKamera {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 8px auto !important;
+}
 
+body.mode-scanner #areaKamera video {
+  width: 100% !important;
+  max-height: none !important;
+  object-fit: contain !important;
+}
   </style>
 </head>
 
@@ -1310,9 +1321,9 @@ async function mulaiKameraScanner() {
 });
     await window.scannerQr.start(
       pilihan.value,
-      {
-      fps: 15,
-        qrbox: { width: 250, height: 250 }
+    {
+  fps: 15
+}
       },
       async (teksQR) => {
   if (window.scanSedangDiproses) return;

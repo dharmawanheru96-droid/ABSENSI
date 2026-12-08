@@ -1292,9 +1292,29 @@ async function mulaiKameraScanner() {
     });
 
     const hasil = await response.json();
+const tampilanHasil = document.getElementById("hasilScan");
 
-    document.getElementById("hasilScan").textContent =
-      hasil.message || "Hasil scan tidak diketahui.";
+if (hasil.status === "BERHASIL") {
+  tampilanHasil.textContent =
+    "ABSEN BERHASIL\n" + hasil.nama;
+
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+
+    const suara = new SpeechSynthesisUtterance("Terima kasih.");
+    suara.lang = "id-ID";
+    suara.rate = 1;
+
+    window.speechSynthesis.speak(suara);
+  }
+
+} else if (hasil.status === "SUDAH_ABSEN") {
+  tampilanHasil.textContent = "SUDAH ABSEN";
+
+} else {
+  tampilanHasil.textContent =
+    hasil.message || "QR TIDAK DIKENALI";
+}
 
   } catch (error) {
     console.error(error);

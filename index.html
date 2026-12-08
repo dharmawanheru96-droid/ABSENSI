@@ -1305,12 +1305,13 @@ async function mulaiKameraScanner() {
       ? kameraBelakang.id
       : daftarKamera[0].id;
 
-    window.scannerQr = new Html5Qrcode("areaKamera");
-
+  window.scannerQr = new Html5Qrcode("areaKamera", {
+    formatsToSupport: [Html5QrcodeSupportedFormats.QR_CODE]
+});
     await window.scannerQr.start(
       pilihan.value,
       {
-        fps: 10,
+      fps: 15,
         qrbox: { width: 250, height: 250 }
       },
       async (teksQR) => {

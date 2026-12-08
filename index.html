@@ -1319,13 +1319,12 @@ async function mulaiKameraScanner() {
   window.scannerQr = new Html5Qrcode("areaKamera", {
     formatsToSupport: [Html5QrcodeSupportedFormats.QR_CODE]
 });
-    await window.scannerQr.start(
-      pilihan.value,
-    {
-  fps: 15
-}
-      },
-      async (teksQR) => {
+   await window.scannerQr.start(
+  pilihan.value,
+  {
+    fps: 15
+  },
+  async (teksQR) => {
   if (window.scanSedangDiproses) return;
 
   window.scanSedangDiproses = true;

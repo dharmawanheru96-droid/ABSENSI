@@ -1220,6 +1220,15 @@ async function batalkanSesiDariDaftar(sesiId) {
 }  
 async function mulaiKameraScanner() {
   try {
+        // Mencegah layar tidur selama scanner aktif
+    if ("wakeLock" in navigator) {
+      try {
+        window.scannerWakeLock =
+          await navigator.wakeLock.request("screen");
+      } catch (err) {
+        console.log("Wake Lock tidak tersedia:", err);
+      }
+    }
     const area = document.getElementById("areaKamera");
     const pilihan = document.getElementById("pilihKamera");
 
@@ -1277,7 +1286,21 @@ async function mulaiKameraScanner() {
       "GAGAL MENGAKTIFKAN KAMERA.";
   }
 }
-    
+ document.addEventListener("visibilitychange", async () => {
+  if (
+    document.visibilityState === "visible" &&
+    window.scannerQr &&
+    (!window.scannerWakeLock || window.scannerWakeLock.released) &&
+    "wakeLock" in navigator
+  ) {
+    try {
+      window.scannerWakeLock =
+        await navigator.wakeLock.request("screen");
+    } catch (err) {
+      console.log("Wake Lock gagal diaktifkan kembali:", err);
+    }
+  }
+});   
     const modeScanner = new URLSearchParams(window.location.search)
   .get("mode") === "scanner";
     if (modeScanner) {

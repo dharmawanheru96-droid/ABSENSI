@@ -1271,10 +1271,41 @@ async function mulaiKameraScanner() {
         fps: 10,
         qrbox: { width: 250, height: 250 }
       },
-      teksQR => {
-        document.getElementById("hasilScan").textContent =
-          "QR TERBACA: " + teksQR;
-      }
+      async (teksQR) => {
+  if (window.scanSedangDiproses) return;
+
+  window.scanSedangDiproses = true;
+
+  document.getElementById("hasilScan").textContent =
+    "MEMPROSES ABSENSI...";
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify({
+        action: "prosesScanMandiri",
+        tokenValue: teksQR
+      })
+    });
+
+    const hasil = await response.json();
+
+    document.getElementById("hasilScan").textContent =
+      hasil.message || "Hasil scan tidak diketahui.";
+
+  } catch (error) {
+    console.error(error);
+    document.getElementById("hasilScan").textContent =
+      "GAGAL MENGHUBUNGI SERVER.";
+  }
+
+  setTimeout(() => {
+    window.scanSedangDiproses = false;
+  }, 2000);
+}
     );
 
     document.getElementById("statusScanner").textContent =

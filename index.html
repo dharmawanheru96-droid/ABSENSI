@@ -813,6 +813,19 @@ document.getElementById("dashboardPage").style.display = "block";
   document.querySelector('button[onclick="bukaDashboard()"]')
     .classList.add("active");
 }
+    function bukaAbsensi() {
+  document.getElementById("dashboardPage").style.display = "none";
+  document.getElementById("jemaatPage").style.display = "none";
+  document.getElementById("jadwalSesiPage").style.display = "none";
+  document.getElementById("absensiPage").style.display = "block";
+
+  document.querySelectorAll(".nav-item").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  document.querySelector('button[onclick="bukaAbsensi()"]')
+    .classList.add("active");
+}
     function bukaJadwalSesi() {
   document.getElementById("dashboardPage").style.display = "none";
   document.getElementById("jemaatPage").style.display = "none";

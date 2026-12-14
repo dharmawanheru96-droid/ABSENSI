@@ -1400,6 +1400,16 @@ if (hasil.status === "BERHASIL") {
 } else if (hasil.status === "SUDAH_ABSEN") {
   tampilanHasil.textContent = "SUDAH ABSEN";
 
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+
+    const suara = new SpeechSynthesisUtterance("Anda sudah absen.");
+    suara.lang = "id-ID";
+    suara.rate = 1;
+
+    window.speechSynthesis.speak(suara);
+  }
+
 } else {
   tampilanHasil.textContent =
     hasil.message || "QR TIDAK DIKENALI";

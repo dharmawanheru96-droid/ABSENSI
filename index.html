@@ -680,14 +680,32 @@ body.mode-scanner #areaKamera video {
     </button>
   </section>
 
-  <section class="panel">
-    <h3>Daftar Sesi Ibadah</h3>
-    <button class="primary-btn" onclick="muatDaftarSesi()">
-      MUAT DAFTAR SESI
-    </button>
-    <div id="daftarSesi" style="margin-top:20px;"></div>
-    <div id="paginationSesi" style="margin-top:20px;"></div>
-  </section>
+ 
+<section class="panel">
+  <h3>Sesi Operasional</h3>
+  <p>Sesi yang masih dalam tahap persiapan atau sedang berlangsung.</p>
+  <button class="primary-btn" onclick="muatSesiOperasional()">
+    MUAT SESI OPERASIONAL
+  </button>
+  <div id="daftarSesiOperasional" style="margin-top:20px;"></div>
+  <div id="paginationOperasional" style="margin-top:20px;"></div>
+</section>
+
+<section class="panel">
+  <h3>Riwayat & Pencarian Sesi</h3>
+  <p>Sesi yang sudah selesai atau dibatalkan.</p>
+  <div class="field">
+    <label>Cari nama sesi atau pembicara</label>
+    <input type="text" id="cariRiwayatSesi"
+      placeholder="Ketik nama sesi atau pembicara...">
+  </div>
+  <button class="primary-btn" onclick="muatRiwayatSesi()">
+    CARI RIWAYAT SESI
+  </button>
+  <div id="daftarRiwayatSesi" style="margin-top:20px;"></div>
+  <div id="paginationRiwayat" style="margin-top:20px;"></div>
+</section>
+
 </section>
  
     </main>
@@ -701,6 +719,8 @@ const API_URL = "https://script.google.com/macros/s/AKfycbz8b-NeELjYWH6idcKYwsfC
 let currentUser = null;
 let currentSessionToken = null;
     let halamanSesiAktif = 1;
+    let halamanOperasional = 1;
+let halamanRiwayat = 1;
 window.loginUser = async function() {
   const username = document.getElementById("username").value.trim();
   const password = document.getElementById("password").value;

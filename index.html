@@ -686,6 +686,7 @@ body.mode-scanner #areaKamera video {
       MUAT DAFTAR SESI
     </button>
     <div id="daftarSesi" style="margin-top:20px;"></div>
+    <div id="paginationSesi" style="margin-top:20px;"></div>
   </section>
 </section>
  
@@ -699,6 +700,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbz8b-NeELjYWH6idcKYwsfC
 
 let currentUser = null;
 let currentSessionToken = null;
+    let halamanSesiAktif = 1;
 window.loginUser = async function() {
   const username = document.getElementById("username").value.trim();
   const password = document.getElementById("password").value;
@@ -1080,10 +1082,11 @@ async function simpanSesiIbadah() {
       headers: {
         "Content-Type": "text/plain;charset=utf-8"
       },
-      body: JSON.stringify({
-        action: "ambilDaftarSesi",
-        sessionToken: currentSessionToken
-      })
+    body: JSON.stringify({
+  action: "ambilDaftarSesi",
+  sessionToken: currentSessionToken,
+  halaman: halamanSesiAktif
+})
     });
 
     const result = await response.json();
@@ -1164,7 +1167,42 @@ if (["DRAFT", "AKTIF"].includes(String(item.Status).toUpperCase())) {
 area.appendChild(kartu);
 
     });
+    // Navigasi halaman sesi
+    const pagination = document.getElementById("paginationSesi");
+    pagination.innerHTML = "";
 
+    const totalHalaman = result.totalHalaman || 1;
+    const halamanSekarang = result.halaman || 1;
+
+    const info = document.createElement("span");
+    info.textContent =
+      "Halaman " + halamanSekarang + " dari " + totalHalaman;
+    info.style.marginRight = "12px";
+
+    pagination.appendChild(info);
+
+    const tombolSebelumnya = document.createElement("button");
+    tombolSebelumnya.textContent = "SEBELUMNYA";
+    tombolSebelumnya.className = "primary-btn";
+    tombolSebelumnya.disabled = halamanSekarang <= 1;
+    tombolSebelumnya.onclick = function() {
+      halamanSesiAktif = halamanSekarang - 1;
+      muatDaftarSesi();
+    };
+
+    pagination.appendChild(tombolSebelumnya);
+
+    const tombolBerikutnya = document.createElement("button");
+    tombolBerikutnya.textContent = "BERIKUTNYA";
+    tombolBerikutnya.className = "primary-btn";
+    tombolBerikutnya.style.marginLeft = "8px";
+    tombolBerikutnya.disabled = halamanSekarang >= totalHalaman;
+    tombolBerikutnya.onclick = function() {
+      halamanSesiAktif = halamanSekarang + 1;
+      muatDaftarSesi();
+    };
+
+    pagination.appendChild(tombolBerikutnya);
   } catch (error) {
     console.error(error);
     area.textContent = "Gagal menghubungi server.";

@@ -1248,13 +1248,23 @@ async function aktifkanSesiDariDaftar(sesiId) {
   }
 }
 
+
 async function batalkanSesiDariDaftar(sesiId) {
   if (!currentSessionToken) {
     alert("Sesi Admin tidak ditemukan. Silakan login ulang.");
     return;
   }
 
-  if (!confirm("Yakin ingin membatalkan sesi ibadah ini?")) {
+  const alasan = prompt("Masukkan alasan pembatalan sesi ibadah:");
+
+  if (alasan === null) return;
+
+  if (!alasan.trim()) {
+    alert("Alasan pembatalan wajib diisi.");
+    return;
+  }
+
+  if (!confirm("Yakin ingin membatalkan sesi ini?\n\nAlasan: " + alasan.trim())) {
     return;
   }
 
@@ -1267,6 +1277,7 @@ async function batalkanSesiDariDaftar(sesiId) {
       body: JSON.stringify({
         action: "batalkanSesiIbadah",
         sesiId: sesiId,
+        alasan: alasan.trim(),
         sessionToken: currentSessionToken
       })
     });

@@ -704,6 +704,7 @@ body.mode-scanner #areaKamera video {
   </button>
   <div id="daftarRiwayatSesi" style="margin-top:20px;"></div>
   <div id="paginationRiwayat" style="margin-top:20px;"></div>
+  <div id="detailSesiContainer" style="margin-top:20px;"></div>
 </section>
 
 </section>
@@ -1207,7 +1208,13 @@ if (["DRAFT", "AKTIF"].includes(String(item.Status).toUpperCase())) {
 
   kartu.appendChild(tombolBatal);
 }
-area.appendChild(kartu);
+if (jenis === "riwayat") {
+  kartu.style.cursor = "pointer";
+  kartu.onclick = function() {
+    bukaDetailSesi(item.Sesi_ID);
+  };
+}
+      area.appendChild(kartu);
 
     });
     // Navigasi halaman sesi
@@ -1259,7 +1266,102 @@ area.appendChild(kartu);
     area.textContent = "Gagal menghubungi server.";
   }
 }
-async function muatSesiOperasional() {
+async function bukaDetailSesi(sesiId) {
+  if (!currentSessionToken) {
+    alert("Silakan login ulang.");
+    return;
+  }
+
+  const container = document.getElementById("detailSesiContainer");
+  container.textContent = "Memuat detail sesi...";
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify({
+        action: "ambilDetailSesi",
+        sesiId: sesiId,
+        sessionToken: currentSessionToken
+      })
+    });
+
+    const result = await response.json();
+
+    if (!result.success) {
+      container.textContent = result.message || "Gagal memuat detail sesi.";
+      return;
+    }
+
+    container.innerHTML = "";
+
+    const sesi = result.sesi;
+    const judul = document.createElement("h3");
+    judul.textContent = "DETAIL SESI IBADAH";
+    container.appendChild(judul);
+
+    const dataSesi = [
+      ["Nama Sesi", sesi.Nama_Sesi],
+      ["Tanggal", sesi.Tanggal],
+      ["Jam", sesi.Jam_Mulai + " - " + sesi.Jam_Selesai],
+      ["Pembicara", sesi.Pembicara],
+      ["Worship Leader", sesi.Worship_Leader],
+      ["Singer 1", sesi.Singer_1],
+      ["Singer 2", sesi.Singer_2],
+      ["Pemain Musik 1", sesi.Pemain_Musik_1],
+      ["Pemain Musik 2", sesi.Pemain_Musik_2],
+      ["Pemain Musik 3", sesi.Pemain_Musik_3],
+      ["Pemain Musik 4", sesi.Pemain_Musik_4],
+      ["OHP", sesi.OHP],
+      ["Status", sesi.Status]
+    ];
+
+    dataSesi.forEach(item => {
+      const p = document.createElement("p");
+      p.textContent = item[0] + ": " + (item[1] || "-");
+      container.appendChild(p);
+    });
+
+    const subjudul = document.createElement("h3");
+    subjudul.textContent = "DAFTAR JEMAAT HADIR (" + result.totalHadir + ")";
+    container.appendChild(subjudul);
+
+    result.daftarHadir.forEach((jemaat, index) => {
+      const p = document.createElement("p");
+      p.textContent =
+        (index + 1) + ". " +
+        jemaat.Nama_Lengkap +
+        " | NIJ: " + jemaat.NIJ +
+        " | KKA: " + jemaat.KKA +
+        " | " + jemaat.Waktu_Scan;
+
+      container.appendChild(p);
+    });
+
+    const tombolKembali = document.createElement("button");
+    tombolKembali.textContent = "KEMBALI KE RIWAYAT";
+    tombolKembali.className = "primary-btn";
+    tombolKembali.style.marginTop = "15px";
+
+    tombolKembali.onclick = function() {
+      container.innerHTML = "";
+    };
+
+    container.appendChild(tombolKembali);
+
+    container.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  } catch (error) {
+    console.error(error);
+    container.textContent = "Gagal menghubungi server.";
+  }
+}
+    async function muatSesiOperasional() {
   halamanOperasional = 1;
   await muatDaftarSesi("operasional");
 }
